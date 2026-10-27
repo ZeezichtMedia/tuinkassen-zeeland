@@ -6,9 +6,9 @@ import { bedrijf, eigenKassen, euroSerres } from '../data/aanbod';
 import KlikFoto from '../components/KlikFoto.astro';
 import KomLangs from '../components/KomLangs.astro';
 
-// De opening: een Venlo kas van Wim, recht van voren, met een Zeeuwse akker
+// De opening: een Venlo kas van Wim in de zon, met een Zeeuwse akker
 // erachter. Een gewone kas in een gewone tuin, zoals Wim dat wil.
-import hero from '../assets/fotos/kassen/venlo-340x585-dubbele-deur-voorkant.webp';
+import hero from '../assets/fotos/kassen/venlo-340x585-dubbele-deur-akker.webp';
 
 // Twee lijnen
 import lijnStaal from '../assets/fotos/kassen/dubbelkap-660x600-schuin.webp';
@@ -80,44 +80,45 @@ const pijl = `<svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-
   titel={`${bedrijf.naam} | Stalen tuinkassen en Euroserre serres uit Ritthem`}
   omschrijving="Tuinkassen Zeeland bouwt kassen van gegalvaniseerd staal en 4 mm tuindersglas, en levert de aluminium serres van Euroserre. Zelf gebouwd en geplaatst vanuit Ritthem. Kom kijken."
 >
-  <!-- Opening -->
-  <section class="pt-32 sm:pt-40">
+  <!-- Hero: een kas van Wim over het hele scherm, de tekst eroverheen -->
+  <section class="relative flex h-[100svh] min-h-[640px] items-end overflow-hidden bg-inkt">
+    <Image
+      src={hero}
+      alt="Een Venlo kas van Tuinkassen Zeeland in een zonnige tuin, met een Zeeuwse akker erachter"
+      class="absolute inset-0 h-full w-full object-cover object-[62%_50%] lg:object-[15%_50%]"
+      loading="eager"
+      fetchpriority="high"
+      widths={[800, 1200, 1600]}
+      sizes="100vw"
+      quality={80}
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-inkt/95 via-inkt/35 to-inkt/0"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-inkt/75 via-inkt/20 to-transparent"></div>
+
+    <div class="relative mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+      <p class="label text-white/85">Tuinkassen uit Ritthem</p>
+      <h1 class="kop-reus mt-6 max-w-4xl text-white">
+        Een kas die blijft staan als het <span class="italic font-[340] text-blad-300">waait.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+        Stalen kassen die we zelf bouwen in Ritthem, en de aluminium serres van Euroserre. Kom ze
+        bekijken, dan loop je er even doorheen.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#langskomen" class="knop-vol pijl-link justify-center">Kom kijken in Ritthem <Fragment set:html={pijl} /></a>
+        <a href="/kassen/" class="knop-lijn justify-center">Bekijk onze kassen</a>
+      </div>
+      <p class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/70">
+        <span>{bedrijf.straat}, {bedrijf.plaats}</span>
+        <span aria-hidden="true" class="text-white/40">·</span>
+        <a href={`tel:${bedrijf.telefoonNet}`} class="font-semibold text-white hover:text-blad-300">{bedrijf.telefoonToon}</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Drie feiten onder de hero -->
+  <section>
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <p class="label text-blad-700">Tuinkassen uit Ritthem</p>
-      <div class="mt-6 grid gap-8 lg:grid-cols-[1.45fr_0.55fr] lg:items-end lg:gap-14">
-        <h1 class="kop-reus text-inkt">
-          Een kas die blijft staan als het <span class="accent">waait.</span>
-        </h1>
-        <div class="lg:pb-3">
-          <p class="text-lg leading-relaxed text-staal-600">
-            Stalen kassen die we zelf bouwen in onze loods, en de aluminium serres van Euroserre. Kom
-            ze bekijken, dan loop je er even doorheen.
-          </p>
-          <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#langskomen" class="knop-vol pijl-link">Kom kijken <Fragment set:html={pijl} /></a>
-            <a href="/kassen/" class="knop-inkt">Onze kassen</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="relative mt-12 sm:mt-16">
-        <Image
-          src={hero}
-          alt="Een Venlo kas van Tuinkassen Zeeland recht van voren, met beide deuren open en een akker erachter"
-          class="h-[22rem] w-full rounded-[1.25rem] object-cover sm:h-[30rem] lg:h-auto lg:aspect-[21/9]"
-          style="object-position:50% 62%"
-          widths={[700, 1100, 1600]}
-          sizes="(max-width: 1280px) 94vw, 1220px"
-          loading="eager"
-          fetchpriority="high"
-          quality={80}
-        />
-        <p class="absolute bottom-4 left-4 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-semibold text-inkt shadow-sm backdrop-blur">
-          Venlo kas, 3,40 bij 5,85 m
-        </p>
-      </div>
-
-      <!-- Drie feiten onder de foto, in een rustige rij -->
       <dl class="grid border-b border-staal-900/12 sm:grid-cols-3">
         {
           cijfers.map((c, i) => (

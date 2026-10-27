@@ -12,10 +12,10 @@ interface Props {
 const { titel, omschrijving } = Astro.props;
 const pad = Astro.url.pathname;
 
-/* Sinds de vernieuwing van oktober 2026 opent elke pagina op papier, ook de
-   homepage. De kop staat dus overal meteen in zijn lichte stand. De optie
-   blijft bestaan voor een pagina die ooit weer met een donkere foto opent. */
-const donkereHero = false;
+/* Alleen de homepage opent met een fotohero over het hele scherm, waar de
+   header donker overheen ligt. De andere pagina's beginnen op papier, daar
+   staat de header meteen in zijn lichte stand. */
+const donkereHero = pad === '/';
 ---
 
 <!doctype html>
