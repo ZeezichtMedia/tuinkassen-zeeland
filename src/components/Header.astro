@@ -8,7 +8,7 @@ const { pad = '/', startLicht = false } = Astro.props;
 /* De lichte staat wordt server-side al gerenderd op pagina's zonder donkere
    hero. Zou het script dat pas na het laden doen, dan zie je de balk omklappen. */
 const balkKlassen = startLicht
-  ? 'border-staal-200 bg-white/85 shadow-[0_8px_30px_-12px_rgba(14,26,15,0.28)]'
+  ? 'border-staal-900/10 bg-white/80 shadow-[0_10px_30px_-18px_rgba(14,26,15,0.35)]'
   : 'border-white/10 bg-staal-900/45';
 
 /* Bewust vier items: Wim wil het simpel houden. Accessoires zijn opgegaan in
@@ -58,7 +58,7 @@ const items = [
               'whitespace-nowrap rounded-full px-3 py-2.5 text-[1rem] font-semibold transition-colors',
               pad === i.href
                 ? startLicht
-                  ? 'bg-blad-50 text-blad-700'
+                  ? 'bg-inkt text-white'
                   : 'bg-white/95 text-blad-700'
                 : startLicht
                   ? 'text-staal-700 hover:bg-staal-100 hover:text-blad-700'
@@ -131,9 +131,9 @@ const items = [
 
   // Header wordt wit zodra je van de hero af scrollt.
   const licht = [
-    'bg-white/85',
-    'border-staal-200',
-    'shadow-[0_8px_30px_-12px_rgba(14,26,15,0.28)]',
+    'bg-white/80',
+    'border-staal-900/10',
+    'shadow-[0_10px_30px_-18px_rgba(14,26,15,0.35)]',
   ];
 
   // Pagina's zonder donkere hero staan altijd in de lichte staat.
@@ -148,10 +148,11 @@ const items = [
     licht.forEach((c) => balk.classList.toggle(c, ver));
     document.querySelectorAll('[data-link]').forEach((el) => {
       const a = el as HTMLElement;
-      const actief = a.classList.contains('bg-white/95') || a.classList.contains('bg-blad-50');
+      const actief = a.classList.contains('bg-white/95') || a.classList.contains('bg-inkt');
       if (actief) {
         a.classList.toggle('bg-white/95', !ver);
-        a.classList.toggle('bg-blad-50', ver);
+        a.classList.toggle('bg-inkt', ver);
+        a.classList.toggle('text-white', ver);
         return;
       }
       a.classList.toggle('text-white/90', !ver);

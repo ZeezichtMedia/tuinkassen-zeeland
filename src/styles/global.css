@@ -35,6 +35,11 @@
 
   --color-klei-50: #faf7f0;
   --color-klei-100: #f2ede1;
+  /* Papier en inkt: de basis van de vernieuwde site (okt 2026). Een warm,
+     gebroken wit als ondergrond en een diep groenzwart voor tekst en de
+     donkere vlakken. Het merkgroen blijft voor knoppen en kleine accenten. */
+  --color-papier: #f5f2ea;
+  --color-inkt: #0f1910;
 
   /* Koppen in Fraunces: een warme, ambachtelijke serif die bij kwaliteits-
      kassenbouw past. Tekst in Work Sans: schoon en goed leesbaar. */
@@ -54,8 +59,8 @@
   }
   body {
     font-family: var(--font-tekst);
-    color: var(--color-staal-900);
-    background: #ffffff;
+    color: var(--color-inkt);
+    background: var(--color-papier);
   }
   h1, h2, h3, h4 {
     font-family: var(--font-kop);
@@ -95,6 +100,78 @@
     font-size: clamp(2.25rem, 5vw, 4.25rem);
     line-height: 1.04;
     letter-spacing: -0.015em;
+  }
+
+  /* Reuzenkop voor de opening van een pagina. Licht gewicht, strak
+     gespatieerd: groot zonder te schreeuwen. */
+  .kop-reus {
+    font-family: var(--font-kop);
+    font-weight: 380;
+    font-size: clamp(2.9rem, 8.2vw, 7.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    font-variation-settings: "opsz" 144;
+    text-wrap: balance;
+  }
+  /* Sectiekop: een maat kleiner, zelfde karakter. */
+  .kop-groot {
+    font-family: var(--font-kop);
+    font-weight: 400;
+    font-size: clamp(2.15rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+    font-variation-settings: "opsz" 144;
+    text-wrap: balance;
+  }
+  /* Het cursieve accentwoord in een kop. */
+  .accent {
+    font-style: italic;
+    font-weight: 340;
+    color: var(--color-blad-600);
+  }
+  /* Klein label boven een kop: een streepje en hoofdletters. */
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-tekst);
+    font-weight: 600;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .label::before {
+    content: "";
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  /* Tweede knop op een licht vlak: inkt-omlijning. */
+  .knop-inkt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid var(--color-inkt);
+    color: var(--color-inkt);
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-uit);
+  }
+  .knop-inkt:hover {
+    background: var(--color-inkt);
+    color: #fff;
+  }
+  .knop-inkt:active {
+    transform: scale(0.97);
+  }
+  /* Pijl die meeschuift als je over de link gaat. */
+  .pijl-link svg {
+    transition: transform 0.25s var(--ease-uit);
+  }
+  .pijl-link:hover svg {
+    transform: translateX(4px);
   }
 
   .knop-vol {
@@ -137,10 +214,8 @@
      een diep groenzwart met een zachte gloed in hun eigen merkgroen, zodat de
      band diepte krijgt en bij het groen van het logo hoort. */
   .vlak-nacht {
-    background-color: var(--color-staal-900);
-    background-image:
-      radial-gradient(85% 130% at 12% 0%, rgba(30, 109, 19, 0.32), transparent 62%),
-      radial-gradient(65% 95% at 100% 105%, rgba(146, 192, 129, 0.12), transparent 58%);
+    background-color: var(--color-inkt);
+    background-image: radial-gradient(70% 90% at 0% 0%, rgba(30, 109, 19, 0.22), transparent 60%);
   }
 
   /* Keuzekaarten van de configurator. Staan hier en niet in een scoped

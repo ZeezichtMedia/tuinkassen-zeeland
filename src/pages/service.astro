@@ -5,8 +5,8 @@ import { bedrijf } from '../data/aanbod';
 import frame from '../assets/fotos/kas-binnen-opbouw.jpg';
 import trekker from '../assets/fotos/landbouw-trekker.jpg';
 import PaginaKop from '../components/PaginaKop.astro';
-import kopfoto from '../assets/fotos/kas-weiland.jpg';
-import Uitnodiging from '../components/Uitnodiging.astro';
+import kopfoto from '../assets/fotos/kassen/compact-280x370-opbouw.webp';
+import KomLangs from '../components/KomLangs.astro';
 import KlikFoto from '../components/KlikFoto.astro';
 // Uit de galerij van Euroserre, zie src/assets/fotos/euroserre/BRON.md.
 import opener from '../assets/fotos/euroserre/raamopener.webp';
@@ -47,10 +47,13 @@ const diensten = [
 >
   <PaginaKop
     label="Service"
-    titel="Ook na de bouw kun je ons bellen"
-    tekst="We doen er alles aan om de verwachtingen van onze klanten te overtreffen. Het is niet voor niets dat de meeste van onze klanten steeds weer bij ons terugkomen."
+    titel="Ook na de bouw kun je ons"
+    accent="bellen."
+    tekst="Plaatsen, nazorg, reparatie en losse onderdelen. Ook als je kas niet van ons is. Het is niet voor niets dat veel van onze klanten steeds weer bij ons terugkomen."
     foto={kopfoto}
-    altTekst="Tuinkas op een ruim perceel, met moestuinbakken ernaast"
+    altTekst="Een van onze mensen zet een Compact kas in elkaar in een tuin"
+    onderschrift="Een Compact wordt opgebouwd"
+    fotoPositie="50% 40%"
   />
 
   <section class="bg-white py-16 sm:py-24">
@@ -90,8 +93,8 @@ const diensten = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="rijs grid items-center gap-8 overflow-hidden rounded-[1.75rem] bg-klei-50 p-6 ring-1 ring-staal-900/5 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div>
-          <p class="oogmerk text-blad-600">Losse onderdelen</p>
-          <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">Automatische raamopeners</h2>
+          <p class="label text-blad-700">Losse onderdelen</p>
+          <h2 class="kop-groot mt-5 text-inkt">Automatische raamopeners</h2>
           <p class="mt-5 leading-relaxed text-staal-600">
             Een raamopener zet het luchtraam vanzelf open als het warm wordt, en doet het weer dicht
             als het afkoelt. Geen stroom nodig, en je hoeft er niet voor thuis te zijn. Die verkopen we
@@ -136,8 +139,8 @@ const diensten = [
           />
         </div>
         <div class="rijs">
-          <p class="oogmerk text-blad-600">Over ons</p>
-          <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">
+          <p class="label text-blad-700">Over ons</p>
+          <h2 class="kop-groot mt-5 text-inkt">
             Kassen bouwen we naast het boerenwerk
           </h2>
           <div class="mt-6 space-y-4 text-base leading-relaxed text-staal-600">
@@ -156,11 +159,9 @@ const diensten = [
     </div>
   </section>
 
-  <Uitnodiging
-    label="Service"
-    titel="Iets kapot, of moet er iets bij?"
-    tekst="Bel ons even, dan maken we een afspraak. Ook als je kas niet van ons is. Het glas maken we zelf op maat."
-    foto={frame}
-    altTekst="Kas in aanbouw, met de constructie nog open"
+  <KomLangs
+    titel="Iets kapot, of moet er iets"
+    accent="bij?"
+    tekst="Bel ons even, dan maken we een afspraak. Ook als je kas niet van ons is: het glas maken we zelf op maat."
   />
 </Basis>

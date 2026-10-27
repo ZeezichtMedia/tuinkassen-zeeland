@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import { bedrijf, euroSerres, bestsellerJaar, configuratorLink } from '../data/aanbod';
 import KlikFoto from '../components/KlikFoto.astro';
 import KomLangs from '../components/KomLangs.astro';
+import PaginaKop from '../components/PaginaKop.astro';
 
 /* Foto's uit de galerij van Euroserre (euroserre.com/galerij/). Die mogen we
    allemaal gebruiken: mail van Ilse Schops (Euro-Serre) van 19 oktober 2026.
@@ -98,76 +99,32 @@ const stappen = [
   titel={`Euroserre aluminium serres | ${bedrijf.naam}`}
   omschrijving="Wij leveren en plaatsen de aluminium serres van Euroserre in Zeeland. Standaard in zwart, donkergroen of aluminium, met 4 mm veiligheidsglas. Teken je eigen serre of kom kijken in Ritthem."
 >
-  <!-- Kop: tekst links, de foto rechts groot en helder. Een gewone tuin, een
-       serre en een kind met een kruiwagen: bewust geen luxe tuinkamer
-       bovenaan, Wim wil niet dat mensen denken dat het te duur voor ze is. -->
-  <section class="relative overflow-hidden bg-klei-50 pt-24 sm:pt-28">
-    <div
-      class="pointer-events-none absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(30,109,19,0.10),transparent_65%)]"
-      aria-hidden="true"
-    >
+  <!-- Opening: een gewone tuin, een zwarte serre en een kind met een
+       kruiwagen. Bewust geen luxe tuinkamer: Wim wil niet dat mensen denken dat
+       het te duur voor ze is. -->
+  <PaginaKop
+    label="Euroserre bij Tuinkassen Zeeland"
+    titel="Een serre in jouw kleur, met"
+    accent="veiligheidsglas."
+    tekst="De aluminium serres van Euroserre, standaard in zwart, donkergroen of aluminium. Wij leveren ze in Zeeland en zetten hem ook voor je neer."
+    foto={hero}
+    altTekst="Een zwarte Euro-Rustiq in een zonnige tuin, met een meisje met een kruiwagen ervoor"
+    onderschrift="Euro-Rustiq, in zwart"
+    fotoPositie="40% 55%"
+  >
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a href="#tekenen" class="knop-vol">Teken je eigen serre</a>
+      <a href="#langskomen" class="knop-inkt">Kom kijken</a>
     </div>
-    <div class="relative mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
-      <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-        <div class="pt-6 lg:pt-0">
-          <p class="oogmerk flex items-center gap-2.5 text-blad-700">
-            <span class="h-3 w-1 rounded-full bg-blad-600" aria-hidden="true"></span>
-            Euroserre bij Tuinkassen Zeeland
-          </p>
-          <h1 class="display mt-5 text-staal-900">Een serre in jouw kleur, met veiligheidsglas</h1>
-          <p class="mt-6 max-w-xl text-base leading-relaxed text-staal-600 sm:text-lg">
-            De aluminium serres van Euroserre, standaard in zwart, donkergroen of aluminium. Wij
-            leveren ze in Zeeland en zetten hem ook voor je neer.
-          </p>
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#tekenen" class="knop-vol justify-center">
-              Teken je eigen serre
-              <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-                <path
-                  fill-rule="evenodd"
-                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                  clip-rule="evenodd"></path>
-              </svg>
-            </a>
-            <a
-              href="#langskomen"
-              class="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-staal-300 px-6 py-3.5 font-semibold text-staal-800 transition-colors hover:border-staal-400 hover:bg-white"
-            >
-              Of kom kijken in Ritthem
-            </a>
-          </div>
-          <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-staal-600">
-            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blad-500" aria-hidden="true"></span>4 mm veiligheidsglas</li>
-            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blad-500" aria-hidden="true"></span>Kleur naar keuze</li>
-            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blad-500" aria-hidden="true"></span>Door ons geplaatst</li>
-          </ul>
-        </div>
-        <div class="relative">
-          <Image
-            src={hero}
-            alt="Een zwarte Euro-Rustiq in een zonnige tuin, met een meisje met een kruiwagen ervoor"
-            class="h-[22rem] w-full rounded-[1.75rem] object-cover object-[35%_50%] shadow-[0_40px_90px_-50px_rgba(14,26,15,0.6)] sm:h-[30rem] lg:h-[36rem]"
-            loading="eager"
-            fetchpriority="high"
-            widths={[700, 1000, 1400, 2000]}
-            sizes="(max-width: 1024px) 92vw, 56vw"
-            quality={76}
-          />
-          <p class="absolute bottom-4 left-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-staal-800 shadow-sm backdrop-blur">
-            Euro-Rustiq, in zwart
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  </PaginaKop>
 
   <!-- Bestsellers -->
   <section id="bestsellers" class="scroll-mt-24 bg-white py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="rijs flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <p class="oogmerk text-blad-600">Bestsellers {bestsellerJaar}</p>
-          <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">Deze vier gaan het hardst</h2>
+          <p class="label text-blad-700">Bestsellers {bestsellerJaar}</p>
+          <h2 class="kop-groot mt-5 text-inkt">Deze vier gaan het hardst</h2>
           <p class="mt-4 leading-relaxed text-staal-600">
             Dit zijn de modellen die Euroserre zelf als bestseller voert. Klik op een foto om hem
             groot te zien. Wil je er eentje in het echt zien? Bel even, dan kijken we of er een bij
@@ -252,8 +209,8 @@ const stappen = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div class="rijs">
-          <p class="oogmerk text-blad-300">Kleur en glas</p>
-          <h2 class="mt-4 text-3xl text-white sm:text-4xl">Niet iedereen wil nog een grijze kas</h2>
+          <p class="label text-blad-300">Kleur en glas</p>
+          <h2 class="kop-groot mt-5 text-white">Niet iedereen wil nog een grijze kas</h2>
           <p class="mt-5 leading-relaxed text-staal-300">
             Ongeveer de helft van de mensen die hier binnenloopt, wil zijn kas in een kleur. Zwart of
             een diep groen, zodat hij wegvalt tegen de tuin. Bij Euroserre kies je standaard uit
@@ -320,8 +277,8 @@ const stappen = [
       <div class="rijs overflow-hidden rounded-[1.75rem] ring-1 ring-staal-900/8">
         <div class="grid lg:grid-cols-[1.1fr_0.9fr]">
           <div class="p-7 sm:p-10 lg:p-12">
-            <p class="oogmerk text-blad-600">Teken je eigen serre</p>
-            <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">Stel je serre zelf samen, in 3D</h2>
+            <p class="label text-blad-700">Teken je eigen serre</p>
+            <h2 class="kop-groot mt-5 text-inkt">Stel je serre zelf samen, in 3D</h2>
             <p class="mt-5 leading-relaxed text-staal-600">
               In het tekenprogramma van Euroserre stel je je serre helemaal zelf samen: model, maat,
               kleur, deuren en ramen. Bij elk model op deze pagina staat ook een knop die meteen dat model
@@ -343,7 +300,7 @@ const stappen = [
             </p>
           </div>
           <div class="bg-blad-600 p-7 text-white sm:p-10 lg:p-12">
-            <p class="oogmerk text-blad-100">Zo werkt het</p>
+            <p class="label text-blad-100">Zo werkt het</p>
             <ol class="mt-6 space-y-6">
               {
                 stappen.map((s, i) => (
@@ -368,8 +325,8 @@ const stappen = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="rijs flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <p class="oogmerk text-blad-600">In het echt</p>
-          <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">Zo staan ze bij de mensen in de tuin</h2>
+          <p class="label text-blad-700">In het echt</p>
+          <h2 class="kop-groot mt-5 text-inkt">Zo staan ze bij de mensen in de tuin</h2>
         </div>
         <p class="max-w-sm text-sm leading-relaxed text-staal-500">Klik op een foto om hem groot te bekijken.</p>
       </div>
@@ -396,8 +353,8 @@ const stappen = [
   <section id="modellen" class="scroll-mt-24 bg-white py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="rijs max-w-2xl">
-        <p class="oogmerk text-blad-600">Alle modellen</p>
-        <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">Vrijstaand of tegen een muur</h2>
+        <p class="label text-blad-700">Alle modellen</p>
+        <h2 class="kop-groot mt-5 text-inkt">Vrijstaand of tegen een muur</h2>
         <p class="mt-4 leading-relaxed text-staal-600">
           Naast de bestsellers kunnen we de hele reeks van Euroserre leveren. Welke het beste bij jouw
           tuin past, bespreken we graag aan de keukentafel.
@@ -458,8 +415,8 @@ const stappen = [
   <section class="bg-klei-50 py-16 sm:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="rijs max-w-xl">
-        <p class="oogmerk text-blad-600">Twee manieren</p>
-        <h2 class="mt-4 text-3xl text-staal-900 sm:text-4xl">Zelf bouwen of door ons laten zetten</h2>
+        <p class="label text-blad-700">Twee manieren</p>
+        <h2 class="kop-groot mt-5 text-inkt">Zelf bouwen of door ons laten zetten</h2>
       </div>
       <div class="mt-10 grid gap-5 sm:grid-cols-2">
         <div class="rijs rounded-2xl bg-white p-7 sm:p-9">

@@ -5,35 +5,37 @@ import type { ImageMetadata } from 'astro';
 import { bedrijf, eigenKassen, euroSerres } from '../data/aanbod';
 import KlikFoto from '../components/KlikFoto.astro';
 import KomLangs from '../components/KomLangs.astro';
+
+// De opening: een Venlo kas van Wim, recht van voren, met een Zeeuwse akker
+// erachter. Een gewone kas in een gewone tuin, zoals Wim dat wil.
+import hero from '../assets/fotos/kassen/venlo-340x585-dubbele-deur-voorkant.webp';
+
+// Twee lijnen
+import lijnStaal from '../assets/fotos/kassen/dubbelkap-660x600-schuin.webp';
 // Euroserre-foto's uit hun galerij; toestemming en herkomst in
 // src/assets/fotos/euroserre/BRON.md.
+import lijnEuro from '../assets/fotos/euroserre/rustiq-tuin.webp';
 import esMaxi from '../assets/fotos/euroserre/maxi-tuin.webp';
-import esRustiq from '../assets/fotos/euroserre/rustiq-tuin.webp';
+import esRustiq from '../assets/fotos/euroserre/rustiq-moestuin.webp';
 import esPlus from '../assets/fotos/euroserre/plus-zitplek.webp';
 import esMuur from '../assets/fotos/euroserre/muurserre-gevel.webp';
 
-import hero from '../assets/fotos/kassen/hero-compact-zon.webp';
-import staal from '../assets/fotos/kas-luchtraam-detail.jpg';
-import moestuin from '../assets/fotos/kas-tuin-hortensia.jpg';
-
-// Per model de foto voor de kaart
-import fCompact from '../assets/fotos/kassen/compact-230x370-zijkant.webp';
+// Per model de foto in de index
+import fCompact from '../assets/fotos/kassen/compact-280x370-luchtramen-open.webp';
 import fVenlo from '../assets/fotos/kassen/venlo-340x585-dubbele-deur-akker.webp';
 import fBelgisch from '../assets/fotos/kassen/belgische-380x510-kopgevel.webp';
-import fDubbel from '../assets/fotos/kassen/dubbelkap-660x600-schuin.webp';
+import fDubbel from '../assets/fotos/kassen/dubbelkap-660x600-kopgevel.webp';
 import fMaat from '../assets/fotos/kassen/muurkas-maatwerk-bloementuin.webp';
 
 // Galerij: kassen die Wim heeft gezet
 import g1 from '../assets/fotos/kassen/venlo-op-muur-kopgevel.webp';
 import g2 from '../assets/fotos/kassen/compact-280x370-schuin.webp';
-import g3 from '../assets/fotos/kassen/dubbelkap-660x600-kopgevel.webp';
-import g4 from '../assets/fotos/kassen/venlo-340x585-dubbele-deur-bij-huis.webp';
-import g5 from '../assets/fotos/kassen/compact-230x300-voorkant.webp';
-import g6 from '../assets/fotos/kassen/belgische-380x510-schuin.webp';
-import g7 from '../assets/fotos/kassen/compact-280x370-opbouw.webp';
-import g8 from '../assets/fotos/kassen/muurkas-maatwerk-voorkant.webp';
+import g3 from '../assets/fotos/kassen/venlo-340x585-dubbele-deur-bij-huis.webp';
+import g4 from '../assets/fotos/kassen/compact-230x300-voorkant.webp';
+import g5 from '../assets/fotos/kassen/belgische-380x510-schuin.webp';
+import g6 from '../assets/fotos/kassen/compact-280x370-opbouw.webp';
 
-const kaartFoto: Record<string, ImageMetadata> = {
+const modelFoto: Record<string, ImageMetadata> = {
   compact: fCompact,
   venlo: fVenlo,
   belgische: fBelgisch,
@@ -41,50 +43,25 @@ const kaartFoto: Record<string, ImageMetadata> = {
   maatwerk: fMaat,
 };
 
-/* Bento-indeling: een paar grote foto's, de rest klein. Zo voelt het als een
-   echte verzameling en niet als een raster uit een sjabloon. */
 const galerij = [
-  { src: g1, alt: 'Venlo kas op een gemetselde muur, met een witte boerderij erachter', groot: true },
+  { src: g1, alt: 'Venlo kas op een gemetselde muur, met een witte boerderij erachter', breed: true },
   { src: g2, alt: 'Compact kas van 2,80 bij 3,70 m, schuin van voren' },
-  { src: g3, alt: 'Dubbelkap van 6,60 m breed, twee puntgevels naast elkaar' },
-  { src: g4, alt: 'Venlo kas met dubbele deur in een tuin bij het woonhuis', breed: true },
-  { src: g5, alt: 'Compact kas van 2,30 bij 3,00 m, van voren met de deur' },
-  { src: g6, alt: 'Belgische kas met schuine gevels, schuin van voren' },
-  { src: g7, alt: 'Een Compact kas wordt in een tuin in elkaar gezet' },
-  { src: g8, alt: 'Kas op maat tegen een schuur, tussen de bloemen' },
+  { src: g4, alt: 'Compact kas van 2,30 bij 3,00 m, van voren met de deur' },
+  { src: g3, alt: 'Venlo kas met dubbele deur in een tuin bij het woonhuis', breed: true },
+  { src: g5, alt: 'Belgische kas met schuine gevels, schuin van voren' },
+  { src: g6, alt: 'Een Compact kas wordt in een tuin in elkaar gezet' },
 ];
 
-const beloftes = [
-  { kop: 'Gebouwd in Ritthem', tekst: 'In onze eigen loods, niet uit een folder' },
-  { kop: 'Staal dat ruim 30 jaar meegaat', tekst: 'Gegalvaniseerd en gemaakt om te blijven' },
-  { kop: 'Wij zetten hem neer', tekst: 'Of je plaatst de Compact makkelijk zelf' },
-  { kop: 'Ook na de bouw', tekst: 'Een ruit, een deur of een uitbreiding' },
-];
-
-const redenen = [
-  {
-    kop: 'Staal buigt niet mee',
-    tekst:
-      'Ons gegalvaniseerde staal is stevig. Daardoor heeft de kas geen diagonale verbindingen nodig en blijft hij staan als het hard waait. Dat merk je hier aan de kust.',
-  },
-  {
-    kop: 'Dertig jaar en verder',
-    tekst: 'Het staal is verzinkt. Een kas gaat er tientallen jaren tegenaan, en dertig jaar is geen uitzondering.',
-  },
-  {
-    kop: 'Glas van tuindersklasse',
-    tekst: 'Vier millimeter tuindersglas, hetzelfde als in de kassenbouw. Het laat veel licht door, is hagelbestendig en blijft goed schoon te maken.',
-  },
-  {
-    kop: 'Recht uit onze eigen loods',
-    tekst: 'We bouwen en plaatsen alles zelf, vanuit onze loods in Ritthem. Geen tussenhandel, dus je krijgt een eerlijke prijs voor een degelijke kas.',
-  },
+const cijfers = [
+  { getal: '4 mm', tekst: 'tuindersglas, hetzelfde glas als in de kassenbouw' },
+  { getal: '30+', tekst: 'jaar gaat het gegalvaniseerde staal mee' },
+  { getal: '0', tekst: 'diagonale verbindingen nodig, en toch blijft hij staan' },
 ];
 
 const stappen = [
   { kop: 'Bel of app', tekst: 'Vertel wat je wilt kweken en hoeveel ruimte je hebt. Geen formulier, gewoon even praten.' },
   { kop: 'Kom kijken', tekst: 'In Ritthem loop je door de kassen heen en zie je het staal en het glas van dichtbij.' },
-  { kop: 'Wij maken hem', tekst: 'We bouwen je kas in onze loods, in de maat die bij jouw tuin past.' },
+  { kop: 'Wij maken hem', tekst: 'We bouwen je kas in onze eigen loods, in de maat die bij jouw tuin past.' },
   { kop: 'Wij zetten hem neer', tekst: 'Compleet aangereden of bij je opgebouwd. En daarna blijven we bereikbaar.' },
 ];
 
@@ -95,179 +72,198 @@ const euroFoto: Record<string, ImageMetadata> = {
   'euro-plus': esPlus,
   'euro-muurserre': esMuur,
 };
+
+const pijl = `<svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>`;
 ---
 
 <Basis
   titel={`${bedrijf.naam} | Stalen tuinkassen en Euroserre serres uit Ritthem`}
   omschrijving="Tuinkassen Zeeland bouwt kassen van gegalvaniseerd staal en 4 mm tuindersglas, en levert de aluminium serres van Euroserre. Zelf gebouwd en geplaatst vanuit Ritthem. Kom kijken."
 >
-  <!-- Hero: een zonnige kas in een gewone tuin, geen luxe plaatje -->
-  <section class="relative flex h-[100svh] min-h-[620px] items-end overflow-hidden">
-    <Image
-      src={hero}
-      alt="Compact kas van Tuinkassen Zeeland in een zonnige tuin, met de luchtramen open"
-      class="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
-      loading="eager"
-      fetchpriority="high"
-      widths={[800, 1200, 1600, 2000]}
-      sizes="100vw"
-      quality={76}
-    />
-    <div class="absolute inset-0 bg-gradient-to-t from-staal-900/95 via-staal-900/35 to-staal-900/0"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-staal-900/70 via-staal-900/20 to-transparent"></div>
-
-    <div class="relative mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
-      <p class="oogmerk flex items-center gap-2.5 text-white">
-        <span class="h-3 w-1 rounded-full bg-blad-400" aria-hidden="true"></span>
-        {bedrijf.slogan}
-      </p>
-      <h1 class="mt-4 max-w-4xl text-[2.6rem] leading-[1.03] text-white sm:text-6xl lg:text-7xl">
-        Een kas die blijft staan als het waait
-      </h1>
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-staal-100 sm:text-lg">
-        Stalen kassen die we zelf bouwen in Ritthem, en de aluminium serres van Euroserre. Kom ze
-        bekijken, dan loop je er even doorheen.
-      </p>
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a href="#langskomen" class="knop-vol justify-center">
-          Kom kijken in Ritthem
-          <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-              clip-rule="evenodd"></path>
-          </svg>
-        </a>
-        <a href="/kassen/" class="knop-lijn justify-center">Bekijk onze kassen</a>
-      </div>
-      <p class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-staal-200">
-        <span>{bedrijf.straat}, {bedrijf.plaats}</span>
-        <span aria-hidden="true" class="text-staal-400">·</span>
-        <a href={`tel:${bedrijf.telefoonNet}`} class="font-semibold text-white hover:text-blad-200">{bedrijf.telefoonToon}</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Beloftes: vier dingen die kloppen, in één rustige strook -->
-  <section class="border-b border-staal-200 bg-white">
-    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-staal-200 lg:grid-cols-4">
-      {
-        beloftes.map((b) => (
-          <div class="bg-white px-4 py-7 sm:px-6 sm:py-9">
-            <p class="font-kop text-lg leading-snug text-staal-900 sm:text-xl">{b.kop}</p>
-            <p class="mt-1.5 text-sm leading-relaxed text-staal-500">{b.tekst}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- De modellen, met foto -->
-  <section class="bg-white py-20 sm:py-28">
+  <!-- Opening -->
+  <section class="pt-32 sm:pt-40">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="rijs flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-xl">
-          <p class="oogmerk text-blad-600">Onze eigen kassen</p>
-          <h2 class="mt-4 text-4xl text-staal-900 sm:text-5xl">Vier modellen, en verder op maat</h2>
-          <p class="mt-5 text-base leading-relaxed text-staal-600">
-            Begin bij de Compact, die zet je makkelijk zelf neer. De Venlo, de Belgische kas en de
-            Dubbelkap maken we zo lang als je wilt.
+      <p class="label text-blad-700">Tuinkassen uit Ritthem</p>
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1.45fr_0.55fr] lg:items-end lg:gap-14">
+        <h1 class="kop-reus text-inkt">
+          Een kas die blijft staan als het <span class="accent">waait.</span>
+        </h1>
+        <div class="lg:pb-3">
+          <p class="text-lg leading-relaxed text-staal-600">
+            Stalen kassen die we zelf bouwen in onze loods, en de aluminium serres van Euroserre. Kom
+            ze bekijken, dan loop je er even doorheen.
           </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#langskomen" class="knop-vol pijl-link">Kom kijken <Fragment set:html={pijl} /></a>
+            <a href="/kassen/" class="knop-inkt">Onze kassen</a>
+          </div>
         </div>
-        <a href="/kassen/" class="shrink-0 font-semibold text-blad-700 hover:text-blad-800">Alle kassen bekijken</a>
       </div>
 
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="relative mt-12 sm:mt-16">
+        <Image
+          src={hero}
+          alt="Een Venlo kas van Tuinkassen Zeeland recht van voren, met beide deuren open en een akker erachter"
+          class="h-[22rem] w-full rounded-[1.25rem] object-cover sm:h-[30rem] lg:h-auto lg:aspect-[21/9]"
+          style="object-position:50% 62%"
+          widths={[700, 1100, 1600]}
+          sizes="(max-width: 1280px) 94vw, 1220px"
+          loading="eager"
+          fetchpriority="high"
+          quality={80}
+        />
+        <p class="absolute bottom-4 left-4 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-semibold text-inkt shadow-sm backdrop-blur">
+          Venlo kas, 3,40 bij 5,85 m
+        </p>
+      </div>
+
+      <!-- Drie feiten onder de foto, in een rustige rij -->
+      <dl class="grid border-b border-staal-900/12 sm:grid-cols-3">
         {
-          eigenKassen.map((k) => (
-            <a
-              href={`/kassen/#${k.slug}`}
-              class="rijs group flex flex-col overflow-hidden rounded-2xl bg-klei-50 ring-1 ring-staal-900/5 transition-shadow duration-300 hover:shadow-[0_24px_50px_-28px_rgba(14,26,15,0.45)]"
-            >
-              <div class="relative h-56 overflow-hidden sm:h-60">
-                <Image
-                  src={kaartFoto[k.slug]}
-                  alt={`${k.naam} van Tuinkassen Zeeland`}
-                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  widths={[400, 800]}
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                  loading="lazy"
-                  quality={72}
-                />
-              </div>
-              <div class="p-6">
-                <p class="oogmerk text-blad-600">{k.type}</p>
-                <h3 class="mt-2 text-2xl text-staal-900 transition-colors group-hover:text-blad-700">{k.naam}</h3>
-                <p class="mt-2 text-sm text-staal-600">
-                  <span class="font-semibold text-staal-900">{k.breedte}</span> breed ·{' '}
-                  <span class="font-semibold text-staal-900">{k.lengte}</span> lang
-                </p>
+          cijfers.map((c, i) => (
+            <div class:list={['py-8 sm:py-10', i > 0 && 'border-t border-staal-900/12 sm:border-l sm:border-t-0 sm:pl-8', i < 2 && 'sm:pr-8']}>
+              <dt class="font-kop text-5xl font-[380] tracking-tight text-inkt sm:text-6xl">{c.getal}</dt>
+              <dd class="mt-3 max-w-[16rem] text-sm leading-relaxed text-staal-600">{c.tekst}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Twee lijnen -->
+  <section class="py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="rijs grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 class="kop-groot text-inkt">Staal van ons, of aluminium van <span class="accent">Euroserre.</span></h2>
+        <p class="max-w-md text-base leading-relaxed text-staal-600 lg:justify-self-end">
+          Allebei goede kassen, ze passen alleen bij een andere wens. Twijfel je? In Ritthem staan ze
+          naast elkaar.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-2">
+        {
+          [
+            { href: '/kassen/', foto: lijnStaal, alt: 'Een dubbelkap van Tuinkassen Zeeland onder een blauwe lucht', label: 'Onze eigen bouw', titel: 'Gegalvaniseerd staal', tekst: 'Zelf gemaakt in onze loods, met 4 mm tuindersglas. Vier modellen, en verder op maat.' },
+            { href: '/euroserre/', foto: lijnEuro, alt: 'Een zwarte Euro-Rustiq van Euroserre in een groene tuin', label: 'Wij leveren en plaatsen', titel: 'Aluminium van Euroserre', tekst: 'Standaard in zwart, donkergroen of aluminium, met 4 mm veiligheidsglas.' },
+          ].map((l) => (
+            <a href={l.href} class="rijs group relative block overflow-hidden rounded-[1.25rem]">
+              <Image
+                src={l.foto}
+                alt={l.alt}
+                class="h-[26rem] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] sm:h-[34rem]"
+                widths={[600, 900, 1200]}
+                sizes="(max-width: 1024px) 94vw, 50vw"
+                loading="lazy"
+                quality={76}
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-inkt/85 via-inkt/10 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+                <p class="label text-white/80">{l.label}</p>
+                <h3 class="mt-3 font-kop text-3xl text-white sm:text-4xl">{l.titel}</h3>
+                <p class="mt-2 max-w-sm text-sm leading-relaxed text-white/80">{l.tekst}</p>
+                <span class="pijl-link mt-5 inline-flex items-center gap-2 font-semibold text-white">
+                  Bekijken <Fragment set:html={pijl} />
+                </span>
               </div>
             </a>
           ))
         }
-        <a
-          href="#langskomen"
-          class="rijs group flex flex-col justify-between rounded-2xl bg-blad-600 p-7 text-white transition-colors hover:bg-blad-700"
-        >
-          <div>
-            <p class="oogmerk text-blad-100">Twijfel je?</p>
-            <h3 class="mt-3 text-2xl text-white">Kom ernaast staan</h3>
-            <p class="mt-3 text-sm leading-relaxed text-blad-50">
-              Op een foto is een kas altijd kleiner of groter dan je denkt. In Ritthem zie je het
-              meteen. Neem de maat van je tuin mee.
-            </p>
-          </div>
-          <span class="mt-8 inline-flex items-center gap-2 font-semibold">
-            Kom langs
-            <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                clip-rule="evenodd"></path>
-            </svg>
-          </span>
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- Welkom: wie we zijn -->
-  <section class="bg-klei-50 py-20 sm:py-28">
+  <!-- Index van de modellen -->
+  <section class="bg-white py-20 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="rijs grid grid-cols-2 gap-4">
-          <KlikFoto
-            src={staal}
-            alt="Openstaande luchtramen in het dak van een kas, van binnenuit gezien"
-            groep="welkom"
-            class="h-56 w-full object-cover sm:h-80"
-            lijst="rounded-2xl"
-            sizes="(max-width: 640px) 45vw, 25vw"
-          />
-          <KlikFoto
-            src={moestuin}
-            alt="Tuinkas in een tuin, met hortensia's ernaast"
-            groep="welkom"
-            class="h-56 w-full object-cover sm:h-80"
-            lijst="mt-10 rounded-2xl"
-            sizes="(max-width: 640px) 45vw, 25vw"
-          />
+      <div class="rijs grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <div>
+          <p class="label text-blad-700">Onze eigen kassen</p>
+          <h2 class="kop-groot mt-5 text-inkt">Vier modellen, en verder <span class="accent">op maat.</span></h2>
         </div>
+        <p class="max-w-md text-base leading-relaxed text-staal-600 lg:justify-self-end">
+          Begin bij de Compact, die zet je makkelijk zelf neer. De Venlo, de Belgische kas en de
+          Dubbelkap maken we zo lang als je wilt.
+        </p>
+      </div>
+
+      <ol class="mt-12 border-t border-staal-900/12">
+        {
+          eigenKassen.map((k, i) => (
+            <li class="rijs border-b border-staal-900/12">
+              <a
+                href={`/kassen/#${k.slug}`}
+                class="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 sm:grid-cols-[3.5rem_1.2fr_1fr_8rem_auto] sm:gap-8 sm:py-6"
+              >
+                <span class="font-kop text-lg text-staal-400 tabular-nums">0{i + 1}</span>
+                <span>
+                  <span class="block font-kop text-3xl tracking-tight text-inkt transition-colors group-hover:text-blad-700 sm:text-4xl">
+                    {k.naam}
+                  </span>
+                  <span class="mt-1 block text-sm text-staal-500 sm:hidden">{k.breedte} breed</span>
+                </span>
+                <span class="hidden text-sm text-staal-600 sm:block">
+                  <span class="block font-semibold text-inkt">{k.type}</span>
+                  {k.breedte} breed · {k.lengte} lang
+                </span>
+                <span class="hidden overflow-hidden rounded-xl sm:block">
+                  <Image
+                    src={modelFoto[k.slug]}
+                    alt=""
+                    class="h-20 w-32 object-cover transition-transform duration-700 group-hover:scale-110"
+                    widths={[200, 400]}
+                    sizes="8rem"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="grid h-11 w-11 place-items-center rounded-full border border-staal-900/15 text-inkt transition-colors group-hover:border-blad-600 group-hover:bg-blad-600 group-hover:text-white">
+                  <Fragment set:html={pijl} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Wie we zijn -->
+  <section class="py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
         <div class="rijs">
-          <p class="oogmerk text-blad-600">Welkom bij {bedrijf.naam}</p>
-          <h2 class="mt-4 text-4xl text-staal-900 sm:text-5xl">Wij telen zelf, dus we weten wat een kas moet doen</h2>
-          <div class="mt-6 space-y-4 text-base leading-relaxed text-staal-600">
+          <p class="label text-blad-700">Welkom bij {bedrijf.naam}</p>
+          <h2 class="kop-groot mt-5 text-inkt">Wij telen zelf, dus we weten wat een kas moet <span class="accent">doen.</span></h2>
+          <div class="mt-7 space-y-4 text-base leading-relaxed text-staal-600">
             <p>
               {bedrijf.moeder} bouwt en levert tuinkassen. Daarnaast telen we granen, peulvruchten,
-              oliehoudende zaden, aardappels, suikerbieten en andere wortel- en knolgewassen. We weten
-              dus uit ervaring wat weer en wind hier met een constructie doen.
+              aardappels en suikerbieten. We weten dus uit ervaring wat weer en wind hier met een
+              constructie doen.
             </p>
             <p>
-              We verkopen kwaliteitsproducten en onderscheiden ons met solide materialen en een goede
-              service. Het is niet voor niets dat veel van onze klanten steeds weer bij ons terugkomen.
+              Daarom bouwen we in gegalvaniseerd staal, zonder tussenhandel, vanuit onze eigen loods
+              in Ritthem. Het is niet voor niets dat veel van onze klanten steeds weer terugkomen.
             </p>
           </div>
+        </div>
+        <div class="rijs grid grid-cols-2 gap-4">
+          <KlikFoto
+            src={fVenlo}
+            alt="Venlo kas met dubbele deur, met een akker erachter"
+            groep="welkom"
+            class="h-72 w-full object-cover sm:h-[26rem]"
+            lijst="rounded-[1.25rem]"
+            sizes="(max-width: 640px) 46vw, 28vw"
+          />
+          <KlikFoto
+            src={fCompact}
+            alt="Compact kas in een tuin, met de luchtramen open"
+            groep="welkom"
+            class="h-72 w-full object-cover sm:h-[26rem]"
+            lijst="mt-12 rounded-[1.25rem]"
+            sizes="(max-width: 640px) 46vw, 28vw"
+          />
         </div>
       </div>
     </div>
@@ -276,31 +272,24 @@ const euroFoto: Record<string, ImageMetadata> = {
   <!-- Galerij -->
   <section class="bg-white py-20 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="rijs flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-xl">
-          <p class="oogmerk text-blad-600">Geplaatst in Zeeland</p>
-          <h2 class="mt-4 text-4xl text-staal-900 sm:text-5xl">Zo staan ze bij de mensen in de tuin</h2>
+      <div class="rijs flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="label text-blad-700">Geplaatst in Zeeland</p>
+          <h2 class="kop-groot mt-5 text-inkt">Zo staan ze bij de mensen in de <span class="accent">tuin.</span></h2>
         </div>
-        <p class="max-w-sm text-sm leading-relaxed text-staal-500">Klik op een foto om hem groot te bekijken.</p>
+        <p class="text-sm text-staal-500">Klik op een foto om hem groot te bekijken.</p>
       </div>
-
-      <div class="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:grid-cols-4">
+      <div class="mt-12 grid auto-rows-[12rem] grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 lg:grid-cols-4">
         {
-          galerij.map((f, i) => (
+          galerij.map((f) => (
             <KlikFoto
               src={f.src}
               alt={f.alt}
               groep="galerij"
               class="h-full w-full object-cover"
-              lijst={[
-                'rijs h-full rounded-2xl',
-                f.groot && 'col-span-2 row-span-2',
-                f.breed && 'col-span-2',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              sizes={f.groot || f.breed ? '(max-width: 1024px) 92vw, 46vw' : '(max-width: 1024px) 46vw, 23vw'}
-              widths={f.groot ? [600, 1000] : [400, 700]}
+              lijst={['rijs h-full rounded-[1.25rem]', f.breed && 'col-span-2'].filter(Boolean).join(' ')}
+              sizes={f.breed ? '(max-width: 1024px) 94vw, 50vw' : '(max-width: 1024px) 46vw, 25vw'}
+              widths={f.breed ? [600, 1000] : [400, 700]}
             />
           ))
         }
@@ -308,80 +297,43 @@ const euroFoto: Record<string, ImageMetadata> = {
     </div>
   </section>
 
-  <!-- Waarom staal -->
-  <section class="vlak-nacht py-20 text-white sm:py-28">
+  <!-- Euroserre -->
+  <section class="py-20 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="rijs max-w-2xl">
-        <p class="oogmerk text-blad-300">Onze keuze</p>
-        <h2 class="mt-4 text-4xl text-white sm:text-5xl">Waarom wij zelf in staal bouwen</h2>
-        <p class="mt-5 text-base leading-relaxed text-staal-300">
-          Wij maken al onze eigen kassen in staal. Niet uit gewoonte, maar omdat we hier zelf boeren
-          en weten wat het weer met een constructie doet.
-        </p>
-      </div>
-      <div class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-        {
-          redenen.map((r, i) => (
-            <div class="rijs flex gap-5">
-              <span class="font-kop text-3xl font-light text-blad-400 tabular-nums">0{i + 1}</span>
-              <div class="border-t border-white/15 pt-3">
-                <h3 class="text-xl text-white">{r.kop}</h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-staal-300">{r.tekst}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Euroserre: de tweede lijn -->
-  <section class="bg-klei-50 py-20 sm:py-28">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div class="rijs">
-          <p class="oogmerk text-blad-600">Liever aluminium?</p>
-          <h2 class="mt-4 text-4xl text-staal-900 sm:text-5xl">De serres van Euroserre, in jouw kleur</h2>
-          <p class="mt-5 text-base leading-relaxed text-staal-600">
-            Naast onze eigen stalen kassen leveren we de aluminium serres van Euroserre. Standaard in
-            zwart, donkergroen of aluminium, met 4 mm veiligheidsglas. Wij zetten ze voor je neer.
+      <div class="rijs grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <div>
+          <p class="label text-blad-700">Liever aluminium?</p>
+          <h2 class="kop-groot mt-5 text-inkt">De bestsellers van <span class="accent">Euroserre.</span></h2>
+        </div>
+        <div class="lg:justify-self-end">
+          <p class="max-w-md text-base leading-relaxed text-staal-600">
+            In zwart, donkergroen of aluminium, met veiligheidsglas. Teken je eigen serre in 3D, of
+            kom er een bekijken.
           </p>
-          <a href="/euroserre/" class="mt-8 inline-flex items-center gap-2 font-semibold text-blad-700 transition-colors hover:text-blad-800">
-            Bekijk de serres van Euroserre
-            <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                clip-rule="evenodd"></path>
-            </svg>
+          <a href="/euroserre/" class="pijl-link mt-4 inline-flex items-center gap-2 font-semibold text-blad-700 hover:text-blad-800">
+            Alle serres van Euroserre <Fragment set:html={pijl} />
           </a>
         </div>
-        <div class="grid grid-cols-2 gap-4">
-          {
-            bestsellers.map((b) => (
-              <a
-                href="/euroserre/#bestsellers"
-                class="rijs group overflow-hidden rounded-2xl bg-white ring-1 ring-staal-900/5 transition-shadow duration-300 hover:shadow-[0_20px_44px_-28px_rgba(14,26,15,0.45)]"
-              >
-                <div class="overflow-hidden">
-                  <Image
-                    src={euroFoto[b.slug]}
-                    alt={`De ${b.naam} van Euroserre in een tuin`}
-                    class="h-36 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] sm:h-44"
-                    widths={[300, 600]}
-                    sizes="(max-width: 1024px) 46vw, 26vw"
-                    loading="lazy"
-                    quality={72}
-                  />
-                </div>
-                <div class="p-4 sm:p-5">
-                  <p class="font-kop text-xl text-staal-900">{b.naam}</p>
-                  <p class="text-sm text-staal-500">{b.typering}</p>
-                </div>
-              </a>
-            ))
-          }
-        </div>
+      </div>
+      <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          bestsellers.map((b) => (
+            <a href="/euroserre/#bestsellers" class="rijs group block">
+              <div class="overflow-hidden rounded-[1.25rem]">
+                <Image
+                  src={euroFoto[b.slug]}
+                  alt={`De ${b.naam} van Euroserre in een tuin`}
+                  class="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-[1.05] sm:h-72"
+                  widths={[400, 700]}
+                  sizes="(max-width: 1024px) 46vw, 24vw"
+                  loading="lazy"
+                />
+              </div>
+              <p class="mt-4 font-kop text-2xl text-inkt transition-colors group-hover:text-blad-700">{b.naam}</p>
+              <p class="text-sm text-staal-500">{b.typering}</p>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -389,20 +341,15 @@ const euroFoto: Record<string, ImageMetadata> = {
   <!-- Zo gaat het -->
   <section class="bg-white py-20 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="rijs max-w-2xl">
-        <p class="oogmerk text-blad-600">Zo gaat het</p>
-        <h2 class="mt-4 text-4xl text-staal-900 sm:text-5xl">Van een telefoontje tot een kas in je tuin</h2>
-      </div>
-      <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <p class="label rijs text-blad-700">Zo gaat het</p>
+      <h2 class="kop-groot rijs mt-5 max-w-3xl text-inkt">Van een telefoontje tot een kas in je <span class="accent">tuin.</span></h2>
+      <ol class="mt-14 grid gap-px overflow-hidden rounded-[1.25rem] bg-staal-900/10 sm:grid-cols-2 lg:grid-cols-4">
         {
           stappen.map((s, i) => (
-            <li class="rijs relative">
-              <div class="flex items-center gap-4">
-                <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blad-600 font-kop text-xl text-white">{i + 1}</span>
-                {i < stappen.length - 1 && <span class="hidden h-px flex-1 bg-staal-200 lg:block" aria-hidden="true"></span>}
-              </div>
-              <h3 class="mt-5 text-2xl text-staal-900">{s.kop}</h3>
-              <p class="mt-2 text-base leading-relaxed text-staal-600">{s.tekst}</p>
+            <li class="rijs bg-white py-7 sm:p-8">
+              <span class="font-kop text-5xl font-[380] text-blad-600">{i + 1}</span>
+              <h3 class="mt-6 text-2xl text-inkt">{s.kop}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-staal-600">{s.tekst}</p>
             </li>
           ))
         }

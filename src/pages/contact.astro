@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { bedrijf } from '../data/aanbod';
 import omgeving from '../assets/fotos/kas-polder-brug.jpg';
 import PaginaKop from '../components/PaginaKop.astro';
-import kopfoto from '../assets/fotos/kas-tuin-zomer.jpg';
+import kopfoto from '../assets/fotos/kas-weiland.jpg';
 ---
 
 <Basis
@@ -13,10 +13,12 @@ import kopfoto from '../assets/fotos/kas-tuin-zomer.jpg';
 >
   <PaginaKop
     label="Contact"
-    titel="Kom langs en zie het staal van dichtbij"
+    titel="Kom langs en zie het staal van"
+    accent="dichtbij."
     tekst="Bellen werkt het snelst. Wil je langskomen, maak dan even een afspraak, dan staat de loods open en is er iemand voor je."
     foto={kopfoto}
-    altTekst="Tuinkas van Tuinkassen Zeeland in een tuin, met openstaande luchtramen"
+    altTekst="Een kas van Tuinkassen Zeeland op een ruim perceel onder een blauwe lucht"
+    fotoPositie="50% 55%"
   />
 
   <section class="bg-white py-16 sm:py-24">
@@ -88,7 +90,7 @@ import kopfoto from '../assets/fotos/kas-tuin-zomer.jpg';
               />
               <div class="absolute inset-0 bg-gradient-to-t from-staal-900 via-staal-900/45 to-transparent"></div>
               <div class="absolute inset-x-0 bottom-0 p-6">
-                <p class="oogmerk text-blad-300">Ritthem, Zeeland</p>
+                <p class="label text-blad-300">Ritthem, Zeeland</p>
                 <p class="mt-2 font-kop text-2xl text-white">Welzingseweg 2A</p>
                 <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white">
                   Open in Google Maps

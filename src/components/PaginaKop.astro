@@ -3,65 +3,71 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 /**
- * Redactionele paginakop. Vervangt de donkere balk die op elke subpagina
- * hetzelfde was; die las als een template. Nu: grote kop links, foto die aan de
- * rechterkant het scherm uitloopt. Zonder foto valt de rechterkolom weg en
- * krijgt de kop de ruimte, dat is beter dan een zwak beeld erbij verzinnen.
+ * De opening van een pagina, in de stijl van de vernieuwde site (okt 2026):
+ * een label, een reuzenkop met eventueel een cursief accent in het groen, een
+ * korte tekst ernaast, en de foto over de volle breedte eronder. De foto
+ * staat bewust los van de tekst: zo valt er nooit tekst over het beeld en
+ * komt een gewone kasfoto ook groot en helder tot zijn recht.
  *
- * De foto loopt tot de schermrand via `mr-[calc(50%-50vw)]`: 50% van de eigen
- * kolom min 50vw is precies de resterende marge plus de padding van de
- * container, ongeacht de schermbreedte.
+ * Knoppen of andere extra's kunnen in de slot; die komen onder de tekst.
  */
 interface Props {
   label: string;
   titel: string;
+  /** Laatste woord(en) van de kop, cursief en in het groen. */
+  accent?: string;
   tekst?: string;
   foto?: ImageMetadata;
   altTekst?: string;
+  /** Klein onderschrift linksonder op de foto, bijvoorbeeld het model. */
+  onderschrift?: string;
+  /** CSS object-position voor de foto, als het onderwerp niet in het midden staat. */
+  fotoPositie?: string;
 }
 
-const { label, titel, tekst, foto, altTekst = '' } = Astro.props;
+const { label, titel, accent, tekst, foto, altTekst = '', onderschrift, fotoPositie = '50% 50%' } = Astro.props;
 ---
 
-<section class="relative overflow-hidden bg-klei-50 pt-28 sm:pt-36">
-  {/* Zacht groen schijnsel linksboven, zodat het vlak niet dood crème is. */}
-  <div
-    class="pointer-events-none absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(30,109,19,0.10),transparent_65%)]"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
-    <div class:list={['grid items-end gap-10 pb-14 sm:pb-20', foto && 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-14']}>
-      <div>
-        <p class="oogmerk flex items-center gap-2.5 text-blad-700">
-          <span class="h-3 w-1 rounded-full bg-blad-600" aria-hidden="true"></span>
-          {label}
-        </p>
-        <h1 class:list={['display mt-6 text-staal-900', !foto && 'max-w-4xl']}>
-          {titel}
-        </h1>
-        {
-          tekst && (
-            <p class="mt-7 max-w-xl text-lg leading-relaxed text-staal-600">{tekst}</p>
-          )
-        }
-      </div>
-
+<section class="relative pb-16 pt-32 sm:pb-24 sm:pt-40">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <p class="label text-blad-700">{label}</p>
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1.45fr_0.55fr] lg:items-end lg:gap-14">
+      <h1 class="kop-reus text-inkt">
+        {titel}{accent && <> <span class="accent">{accent}</span></>}
+      </h1>
       {
-        foto && (
-          <div class="lg:mr-[calc(50%-50vw)]">
-            <Image
-              src={foto}
-              alt={altTekst}
-              class="h-64 w-full rounded-2xl object-cover sm:h-80 lg:h-[26rem] lg:rounded-r-none"
-              widths={[600, 1100, 1600]}
-              sizes="(max-width: 1024px) 92vw, 48vw"
-              loading="eager"
-            />
+        (tekst || Astro.slots.has('default')) && (
+          <div class="lg:pb-3">
+            {tekst && <p class="text-lg leading-relaxed text-staal-600">{tekst}</p>}
+            <slot />
           </div>
         )
       }
     </div>
+
+    {
+      foto && (
+        <div class="relative mt-12 sm:mt-16">
+          <Image
+            src={foto}
+            alt={altTekst}
+            class="h-72 w-full rounded-[1.25rem] object-cover sm:h-[28rem] lg:h-auto lg:aspect-[21/9]"
+            style={`object-position:${fotoPositie}`}
+            widths={[700, 1100, 1600, 2000]}
+            sizes="(max-width: 1280px) 94vw, 1220px"
+            loading="eager"
+            fetchpriority="high"
+            quality={78}
+          />
+          {
+            onderschrift && (
+              <p class="absolute bottom-4 left-4 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-semibold text-inkt shadow-sm backdrop-blur">
+                {onderschrift}
+              </p>
+            )
+          }
+        </div>
+      )
+    }
   </div>
 </section>

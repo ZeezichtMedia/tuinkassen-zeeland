@@ -12,11 +12,10 @@ interface Props {
 const { titel, omschrijving } = Astro.props;
 const pad = Astro.url.pathname;
 
-/* Alleen de homepage opent met een donkere fotohero waar een lichte header
-   overheen moet. De andere pagina's beginnen op crème, daar hoort de header
-   meteen in zijn lichte staat te staan (anders zweeft er een donkere balk over
-   een lichte pagina tot je scrollt). */
-const donkereHero = pad === '/';
+/* Sinds de vernieuwing van oktober 2026 opent elke pagina op papier, ook de
+   homepage. De kop staat dus overal meteen in zijn lichte stand. De optie
+   blijft bestaan voor een pagina die ooit weer met een donkere foto opent. */
+const donkereHero = false;
 ---
 
 <!doctype html>
@@ -35,7 +34,7 @@ const donkereHero = pad === '/';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     />
     <!-- Vercel Web Analytics: bezoekers meten zonder cookies, alleen op productie -->
     {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
