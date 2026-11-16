@@ -122,7 +122,8 @@ export type Serre = {
   glas?: string;
   nokhoogte?: string;
   /* Nummer van dit model in de configurator van Euroserre (idSerre). Daarmee
-     opent "Teken deze serre" meteen het juiste model. */
+     opent "Teken deze serre" meteen het juiste model. Alleen voor losse
+     modellen, zie configuratorLink onderaan. */
   configurator?: number;
 };
 
@@ -143,7 +144,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-maxi',
-    configurator: 39,
+    // geen eigen link: groepsmodel, opent via de gastlink
     bestseller: true,
     naam: 'Euro-Maxi',
     categorie: 'Vrijstaand',
@@ -158,7 +159,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-rustiq',
-    configurator: 11,
+    // geen eigen link: groepsmodel, opent via de gastlink
     bestseller: true,
     naam: 'Euro-Rustiq',
     categorie: 'Vrijstaand',
@@ -193,7 +194,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-plus',
-    configurator: 3,
+    // geen eigen link: groepsmodel, opent via de gastlink
     bestseller: true,
     naam: 'Euro-Plus',
     categorie: 'Vrijstaand',
@@ -208,7 +209,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-super',
-    configurator: 2,
+    // geen eigen link: groepsmodel, opent via de gastlink
     naam: 'Euro-Super',
     categorie: 'Vrijstaand',
     breedte: '4,78 m tot 12,58 m',
@@ -218,7 +219,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-victorian',
-    configurator: 49,
+    // geen eigen link: groepsmodel, opent via de gastlink
     naam: 'Euro-Victorian',
     categorie: 'Vrijstaand',
     breedte: '3,09 m',
@@ -248,7 +249,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-pyra',
-    configurator: 30,
+    // geen eigen link: groepsmodel, opent via de gastlink
     naam: 'Euro-Pyra',
     categorie: 'Vrijstaand',
     breedte: '3,09 m of 3,80 m',
@@ -268,7 +269,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-muurserre',
-    configurator: 4,
+    // geen eigen link: groepsmodel, opent via de gastlink
     bestseller: true,
     naam: 'Euro-Muurserre',
     categorie: 'Tegen een muur',
@@ -303,7 +304,7 @@ export const euroSerres: Serre[] = [
   },
   {
     slug: 'euro-gothic',
-    configurator: 14,
+    // geen eigen link: groepsmodel, opent via de gastlink
     naam: 'Euro-Gothic',
     categorie: 'Tegen een muur',
     breedte: '2,36 m of 3,09 m',
@@ -402,12 +403,17 @@ export const bedrijf = {
 };
 
 /* Rechtstreekse link naar één model in de configurator, op het gastaccount
-   van Tuinkassen Zeeland. De code achter id= hoort bij dat gastaccount: getest
-   op 21 oktober 2026 in een verse browser, het model opent meteen met
-   "WELCOME ZEELAND" en de aanvraag komt dus bij Wim. Geeft Euroserre ooit een
-   nieuwe gastlink, zoek dan de nieuwe code op (open de gastlink en kijk naar
-   de links naar middleware.euroserre.com) en vervang hem hier. Zonder model
-   valt de link terug op de gewone gastlink. */
+   van Tuinkassen Zeeland. Alleen voor de losse modellen, en alleen met precies
+   de link die Euroserre zelf op de gastpagina onder de afbeelding zet (open de
+   gastlink, kijk naar de links naar middleware.euroserre.com).
+
+   Groepsmodellen (Maxi, Rustiq, Plus, Super, Muurserre, Victorian, Pyra,
+   Gothic) krijgen bewust geen eigen link. Hun afbeelding op de gastpagina wijst
+   naar euroserre.com/portal/configurator/?id=..., en die werkt alleen binnen de
+   sessie van de gastlink: een bezoeker die er rechtstreeks heen gaat, krijgt
+   het inlogscherm. De middleware-link die je ziet als je eenmaal in de 3D zit,
+   is volgens Stijn Lemmens (13 nov 2026) niet goed: daarmee kwamen Wims
+   testaanvragen niet aan. Zonder model valt de link dus terug op de gastlink. */
 const configuratorCode = 'dFmq%2BjLqw5GhDGTIzharnA%3D%3D';
 export function configuratorLink(model?: number): string {
   if (!model) return bedrijf.euroserreConfigurator;
