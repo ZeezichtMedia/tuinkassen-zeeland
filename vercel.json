@@ -4,8 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/samenstellen", "destination": "/maat-en-prijs/", "permanent": true },
-    { "source": "/samenstellen/", "destination": "/maat-en-prijs/", "permanent": true },
+    { "source": "/samenstellen", "destination": "/kassen/", "permanent": true },
+    { "source": "/samenstellen/", "destination": "/kassen/", "permanent": true },
+    { "source": "/maat-en-prijs", "destination": "/kassen/", "permanent": true },
+    { "source": "/maat-en-prijs/", "destination": "/kassen/", "permanent": true },
     { "source": "/accessoires", "destination": "/kassen/", "permanent": true },
     { "source": "/accessoires/", "destination": "/kassen/", "permanent": true }
   ]
