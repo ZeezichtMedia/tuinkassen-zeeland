@@ -361,51 +361,65 @@ const stappen = [
         </p>
       </div>
 
+      {/* Een rustige lijst in plaats van een raster van zestien tekstblokken: per
+          rij de naam, één zin, de maat en een knop naar het tekenprogramma, net
+          als de modellijst op de homepage. */}
       {
         [
           { titel: 'Vrijstaand', lijst: vrijstaand },
           { titel: 'Tegen een muur', lijst: muur },
         ].map((groep) => (
-          <div class="mt-12">
-            <h3 class="rijs text-2xl text-staal-900">
-              {groep.titel} <span class="text-base text-staal-500">({groep.lijst.length})</span>
-            </h3>
-            <div
-              class:list={[
-                'mt-5 grid gap-px overflow-hidden rounded-2xl bg-staal-900/8 ring-1 ring-staal-900/8 sm:grid-cols-2',
-                groep.lijst.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4',
-              ]}
-            >
+          <div class="mt-14">
+            <p class="rijs flex items-baseline gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-staal-500">
+              {groep.titel} <span class="tabular-nums text-staal-400">{groep.lijst.length}</span>
+            </p>
+            <ul class="mt-4 border-t border-staal-900/12">
               {groep.lijst.map((s) => (
-                <article class="rijs flex flex-col bg-white p-6">
-                  <div class="flex items-baseline justify-between gap-3">
-                    <h4 class="text-xl text-staal-900">{s.naam}</h4>
-                    {s.bestseller && (
-                      <span class="shrink-0 rounded-full bg-blad-50 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-blad-700">
-                        Bestseller
-                      </span>
-                    )}
-                  </div>
-                  <p class="mt-2 flex-1 text-sm leading-relaxed text-staal-600">{s.omschrijving}</p>
-                  <p class="mt-4 text-sm text-staal-500">
-                    <span class="font-semibold text-staal-800">{s.breedte}</span> breed, vanaf{' '}
-                    <span class="font-semibold text-staal-800">{s.minLengte}</span> lang
-                  </p>
+                <li class="rijs border-b border-staal-900/12">
                   <a
-                      href={configuratorLink(s.configurator)}
-                      target="_blank"
-                      rel="noopener"
-                      class="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-blad-700 transition-colors hover:text-blad-800"
+                    href={configuratorLink(s.configurator)}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Teken de ${s.naam} in het tekenprogramma van Euroserre`}
+                    class="group grid grid-cols-[1fr_auto] items-center gap-4 py-4 sm:grid-cols-[13rem_1fr_auto] sm:gap-8 lg:grid-cols-[17rem_1fr_13rem_auto] sm:py-5"
+                  >
+                    <span>
+                      <span class="flex items-center gap-2.5">
+                        <span class="whitespace-nowrap font-kop text-2xl tracking-tight text-inkt transition-colors group-hover:text-blad-700">
+                          {s.naam}
+                        </span>
+                        {s.bestseller && (
+                          <span class="rounded-full bg-blad-50 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-blad-700">
+                            Bestseller
+                          </span>
+                        )}
+                      </span>
+                      <span class="mt-1 block text-sm leading-snug text-staal-500 sm:hidden">
+                        {s.breedte} breed
+                        <span class="block">vanaf {s.minLengte} lang</span>
+                      </span>
+                    </span>
+                    <span class="hidden text-sm leading-relaxed text-staal-600 lg:line-clamp-2">{s.omschrijving}</span>
+                    <span class="hidden text-sm text-staal-600 sm:block">
+                      <span class="block whitespace-nowrap"><span class="font-semibold text-inkt">{s.breedte}</span> breed</span>
+                      <span class="block whitespace-nowrap">vanaf <span class="font-semibold text-inkt">{s.minLengte}</span> lang</span>
+                    </span>
+                    <span
+                      class="grid h-10 w-10 place-items-center rounded-full border border-staal-900/15 text-inkt transition-colors group-hover:border-blad-600 group-hover:bg-blad-600 group-hover:text-white"
+                      title="Teken deze serre"
                     >
-                      Teken deze serre
                       <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"></path><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"></path></svg>
-                    </a>
-                </article>
+                    </span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))
       }
+      <p class="rijs mt-6 text-sm text-staal-500">
+        Klik op een serre om hem meteen zelf te tekenen in het tekenprogramma van Euroserre.
+      </p>
     </div>
   </section>
 
