@@ -34,8 +34,41 @@ import sfeerGieter from '../assets/fotos/euroserre/sfeer-gieter.webp';
 import sfeerWater from '../assets/fotos/euroserre/sfeer-aan-het-water.webp';
 import sfeerRozen from '../assets/fotos/euroserre/sfeer-rozen.webp';
 import sfeerKat from '../assets/fotos/euroserre/sfeer-kat.webp';
+import modelMicro from '../assets/fotos/euroserre/model-micro.webp';
+import modelCottage from '../assets/fotos/euroserre/model-cottage.webp';
+import modelStarr from '../assets/fotos/euroserre/model-starr.webp';
+import modelSuper from '../assets/fotos/euroserre/model-super.webp';
+import modelVictorian from '../assets/fotos/euroserre/model-victorian.webp';
+import modelModern from '../assets/fotos/euroserre/model-modern.webp';
+import modelExotic from '../assets/fotos/euroserre/model-exotic.webp';
+import modelPyra from '../assets/fotos/euroserre/model-pyra.webp';
+import modelRoyal from '../assets/fotos/euroserre/model-royal.webp';
+import modelMidi from '../assets/fotos/euroserre/model-midi.webp';
+import modelVeranda from '../assets/fotos/euroserre/model-veranda.webp';
+import modelGothic from '../assets/fotos/euroserre/model-gothic.webp';
 
 type Foto = { src: ImageMetadata; alt: string };
+
+/* Eén kleine foto per model in de lijst onderaan, zodat je ziet wat je kiest.
+   Alles uit de galerij van Euroserre, zie BRON.md. */
+const lijstFoto: Record<string, ImageMetadata> = {
+  'euro-micro': modelMicro,
+  'euro-maxi': maxiTuin,
+  'euro-rustiq': rustiqTuin,
+  'euro-cottage': modelCottage,
+  'euro-starr': modelStarr,
+  'euro-plus': plusZit,
+  'euro-super': modelSuper,
+  'euro-victorian': modelVictorian,
+  'euro-modern': modelModern,
+  'euro-exotic': modelExotic,
+  'euro-pyra': modelPyra,
+  'euro-royal': modelRoyal,
+  'euro-muurserre': muurGevel,
+  'euro-midi': modelMidi,
+  'euro-veranda': modelVeranda,
+  'euro-gothic': modelGothic,
+};
 
 /* Per bestseller: de grote foto op de kaart, en nog twee die je in de kijker
    ziet als je doorbladert. */
@@ -362,8 +395,8 @@ const stappen = [
       </div>
 
       {/* Een rustige lijst in plaats van een raster van zestien tekstblokken: per
-          rij de naam, één zin, de maat en een knop naar het tekenprogramma, net
-          als de modellijst op de homepage. */}
+          rij een kleine foto, de naam, één zin, de maat en een knop naar het
+          tekenprogramma, net als de modellijst op de homepage. */}
       {
         [
           { titel: 'Vrijstaand', lijst: vrijstaand },
@@ -381,10 +414,22 @@ const stappen = [
                     target="_blank"
                     rel="noopener"
                     aria-label={`Teken de ${s.naam} in het tekenprogramma van Euroserre`}
-                    class="group grid grid-cols-[1fr_auto] items-center gap-4 py-4 sm:grid-cols-[13rem_1fr_auto] sm:gap-8 lg:grid-cols-[17rem_1fr_13rem_auto] sm:py-5"
+                    class="group grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[7.5rem_13rem_1fr_auto] sm:gap-8 lg:grid-cols-[8.5rem_17rem_1fr_13rem_auto] sm:py-5"
                   >
-                    <span>
-                      <span class="flex items-center gap-2.5">
+                    <span class="block aspect-[4/3] overflow-hidden rounded-xl bg-staal-100">
+                      {lijstFoto[s.slug] && (
+                        <Image
+                          src={lijstFoto[s.slug]}
+                          alt=""
+                          widths={[180, 280]}
+                          sizes="(min-width: 1024px) 136px, (min-width: 640px) 120px, 88px"
+                          loading="lazy"
+                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+                    </span>
+                    <span class="min-w-0">
+                      <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                         <span class="whitespace-nowrap font-kop text-2xl tracking-tight text-inkt transition-colors group-hover:text-blad-700">
                           {s.naam}
                         </span>

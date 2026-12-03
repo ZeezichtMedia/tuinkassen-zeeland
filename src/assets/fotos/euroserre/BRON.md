@@ -24,3 +24,21 @@ Bleijenberg: daarvan is de licentie verlopen (mail Euro-Serre aan Wim, sept
 | muurserre-gevel, muurserre-zitplek, muurserre-tuin | Euro Muurserre |
 | sfeer-kweken, sfeer-zaaibakken, sfeer-samen | Impressions |
 | raamopener, raamopener-dak | Accessories |
+
+Kleine foto's in de lijst "Alle modellen" (december 2026), elk uit het album
+van dat model:
+
+| bestand | album in de galerij |
+| --- | --- |
+| model-micro | Euro Micro |
+| model-cottage | Euro Cottage |
+| model-starr | Euro Starr |
+| model-super | Euro Super |
+| model-victorian | Euro Victorian |
+| model-modern | Euro Modern |
+| model-exotic | Euro Exotic |
+| model-pyra | Euro Pyra |
+| model-royal | Euro Royal |
+| model-midi | Euro Midi |
+| model-veranda | Euro Veranda |
+| model-gothic | Euro Gothic |
